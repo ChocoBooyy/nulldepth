@@ -42,7 +42,7 @@ the working directory the first time a high score is set.
 
 - Move: WASD or arrow keys (eight directions)
 - Fire: Space (single shot on a cooldown)
-- Restart after game over: R
+- Restart after game over: Enter
 - Quit: Escape or close the window
 
 ## Architecture

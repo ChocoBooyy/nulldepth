@@ -83,7 +83,7 @@ InputState App::pollInput() {
             running_ = false;
         } else if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
             if (ev.key.keysym.sym == SDLK_ESCAPE) running_ = false;
-            else if (ev.key.keysym.sym == SDLK_r) restartPressed = true;
+            else if (ev.key.keysym.sym == SDLK_RETURN || ev.key.keysym.sym == SDLK_KP_ENTER) restartPressed = true;
         }
     }
 

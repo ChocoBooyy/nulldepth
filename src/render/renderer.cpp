@@ -28,7 +28,8 @@ const std::unordered_map<char, std::array<std::uint8_t, 5>>& glyphTable() {
         {'9', {7, 5, 7, 1, 7}},
         {'A', {2, 5, 7, 5, 5}}, {'C', {7, 4, 4, 4, 7}}, {'E', {7, 4, 7, 4, 7}},
         {'G', {7, 4, 5, 5, 7}}, {'H', {5, 5, 7, 5, 5}}, {'I', {7, 2, 2, 2, 7}},
-        {'M', {5, 7, 5, 5, 5}}, {'O', {7, 5, 5, 5, 7}}, {'P', {7, 5, 7, 4, 4}},
+        {'M', {5, 7, 5, 5, 5}}, {'N', {5, 7, 7, 5, 5}}, {'O', {7, 5, 5, 5, 7}},
+        {'P', {7, 5, 7, 4, 4}},
         {'R', {7, 5, 7, 5, 5}}, {'S', {7, 4, 7, 1, 7}}, {'T', {7, 2, 2, 2, 2}},
         {'V', {5, 5, 5, 5, 2}}, {'W', {5, 5, 5, 7, 5}}, {' ', {0, 0, 0, 0, 0}},
     };
@@ -196,7 +197,7 @@ void drawGameOver(SDL_Renderer* r, const Game& game) {
     drawTextCentered(r, "GAME OVER", cx, WINDOW_HEIGHT / 2 - 110, 9, cfg::COLOR_ENEMY);
     drawTextCentered(r, "SCORE " + std::to_string(game.score()), cx, WINDOW_HEIGHT / 2 - 10, 5, cfg::COLOR_UI);
     drawTextCentered(r, "HI " + std::to_string(game.highScore()), cx, WINDOW_HEIGHT / 2 + 40, 5, cfg::COLOR_UI);
-    drawTextCentered(r, "PRESS R TO RESTART", cx, WINDOW_HEIGHT / 2 + 110, 4, cfg::COLOR_PLAYER);
+    drawTextCentered(r, "PRESS ENTER TO RESTART", cx, WINDOW_HEIGHT / 2 + 110, 4, cfg::COLOR_PLAYER);
 }
 
 void drawWaveBanner(SDL_Renderer* r, const Game& game) {
