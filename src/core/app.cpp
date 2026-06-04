@@ -75,12 +75,15 @@ int App::run() {
 }
 
 InputState App::pollInput() {
+    bool restartPressed = false;
+
     SDL_Event ev;
     while (SDL_PollEvent(&ev)) {
         if (ev.type == SDL_QUIT) {
             running_ = false;
-        } else if (ev.type == SDL_KEYDOWN && ev.key.keysym.sym == SDLK_ESCAPE) {
-            running_ = false;
+        } else if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+            if (ev.key.keysym.sym == SDLK_ESCAPE) running_ = false;
+            else if (ev.key.keysym.sym == SDLK_r) restartPressed = true;
         }
     }
 
@@ -91,7 +94,7 @@ InputState App::pollInput() {
     in.moveLeft  = keys[SDL_SCANCODE_A] || keys[SDL_SCANCODE_LEFT];
     in.moveRight = keys[SDL_SCANCODE_D] || keys[SDL_SCANCODE_RIGHT];
     in.fire      = keys[SDL_SCANCODE_SPACE];
-    in.restart   = keys[SDL_SCANCODE_R];
+    in.restart   = restartPressed;
     return in;
 }
 
