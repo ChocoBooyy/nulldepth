@@ -73,10 +73,23 @@ void drawStars(SDL_Renderer* r, const std::vector<SDL_FPoint>& stars) {
     }
 }
 
+void drawThrusterGlow(SDL_Renderer* r, Vec2 p) {
+    SDL_Color g = cfg::COLOR_PLAYER_GLOW;
+    float baseY = p.y + cfg::PLAYER_HALF_H;
+    for (int i = 0; i < 3; ++i) {
+        float halfW = cfg::PLAYER_HALF_W * (0.6f - static_cast<float>(i) * 0.15f);
+        float top = baseY + static_cast<float>(i) * 6.0f;
+        float bottom = top + 10.0f;
+        Uint8 a = static_cast<Uint8>(static_cast<float>(g.a) * (1.0f - static_cast<float>(i) * 0.3f));
+        boxRGBA(r, sx(p.x - halfW), sx(top), sx(p.x + halfW), sx(bottom), g.r, g.g, g.b, a);
+    }
+}
 
 void drawPlayer(SDL_Renderer* r, const Player& player) {
+    if (!player.isVisible()) return;
 
     Vec2 p = player.position();
+    drawThrusterGlow(r, p);
     SDL_Color c = cfg::COLOR_PLAYER;
 
     Sint16 noseX = sx(p.x);
