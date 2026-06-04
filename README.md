@@ -1,5 +1,7 @@
 # Nulldepth
 
+![Nulldepth gameplay](docs/images/screenshot.png)
+
 A top-down shoot-em-up written in C++17 with SDL2. Every visual is drawn at
 runtime from geometric primitives (filled polygons, circles, lines) using SDL2
 and SDL2_gfx. There are no image, audio, or font assets: the ship, enemies,
